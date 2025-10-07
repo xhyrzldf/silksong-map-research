@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C4E92603-943C-4084-BAED-A9E0AD406E51}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SkongMinimap</RootNamespace>
+    <AssemblyName>SkongMinimap</AssemblyName>
+    <TargetFrameworkVersion>v2.1</TargetFrameworkVersion>
+    <TargetFrameworkIdentifier>.NETStandard</TargetFrameworkIdentifier>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony" />
+    <Reference Include="Assembly-CSharp" />
+    <Reference Include="BepInEx" />
+    <Reference Include="netstandard">
+      <HintPath>C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.12\netstandard.dll</HintPath>
+    </Reference>
+    <Reference Include="TeamCherry.Localization" />
+    <Reference Include="UnityEngine.AssetBundleModule" />
+    <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="UnityEngine.ImageConversionModule" />
+    <Reference Include="UnityEngine.TextRenderingModule" />
+    <Reference Include="UnityEngine.UI" />
+    <Reference Include="UnityEngine.UIModule" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="MinimapFrame.cs" />
+    <Compile Include="MinimapOutline.cs" />
+    <Compile Include="MinimapShape.cs" />
+    <Compile Include="MonoBehaviours\CocoonCompassComponent.cs" />
+    <Compile Include="MonoBehaviours\MinimapViewportComponent.cs" />
+    <Compile Include="MonoBehaviours\RadarManagerComponent.cs" />
+    <Compile Include="Patches\DialogueBoxPatches.cs" />
+    <Compile Include="Patches\GameCamerasPatches.cs" />
+    <Compile Include="Patches\GameManagerPatches.cs" />
+    <Compile Include="Patches\GameMapPatches.cs" />
+    <Compile Include="Patches\HeroControllerPatches.cs" />
+    <Compile Include="Patches\HeroTalkAnimationPatches.cs" />
+    <Compile Include="Patches\InventoryMapManagerPatches.cs" />
+    <Compile Include="Patches\MapMarkerMenuPatches.cs" />
+    <Compile Include="Patches\MapPinPatches.cs" />
+    <Compile Include="Patches\QuitToMenuPatches.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SkongMinimapPlugin.cs" />
+    <Compile Include="Utils\IMG2Sprite.cs" />
+    <Compile Include="Utils\MapTextureBank.cs" />
+    <Compile Include="Utils\MinimapPlayerPositionHandler.cs" />
+    <Compile Include="Utils\TweenHelper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="sprites\compass-bg.png" />
+    <EmbeddedResource Include="sprites\compass-cocoon.png" />
+    <EmbeddedResource Include="sprites\fill-circle.png" />
+    <EmbeddedResource Include="sprites\fill-square.png" />
+    <EmbeddedResource Include="sprites\frames-default-allcorners.png" />
+    <EmbeddedResource Include="sprites\frames-default.png" />
+    <EmbeddedResource Include="sprites\frames-variant-allcorners.png" />
+    <EmbeddedResource Include="sprites\frames-variant.png" />
+    <EmbeddedResource Include="sprites\marker-black.png" />
+    <EmbeddedResource Include="sprites\marker-brown.png" />
+    <EmbeddedResource Include="sprites\marker-cocoon.png" />
+    <EmbeddedResource Include="sprites\marker-red.png" />
+    <EmbeddedResource Include="sprites\marker-silver.png" />
+    <EmbeddedResource Include="sprites\marker-yellow.png" />
+    <EmbeddedResource Include="sprites\mossbone-notext.png" />
+    <EmbeddedResource Include="sprites\nomap.png" />
+    <EmbeddedResource Include="sprites\outline-circle-dotted.png" />
+    <EmbeddedResource Include="sprites\outline-circle.png" />
+    <EmbeddedResource Include="sprites\outline-dotted.png" />
+    <EmbeddedResource Include="sprites\outline.png" />
+    <EmbeddedResource Include="sprites\player.png" />
+    <EmbeddedResource Include="sprites\radar-dot.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
